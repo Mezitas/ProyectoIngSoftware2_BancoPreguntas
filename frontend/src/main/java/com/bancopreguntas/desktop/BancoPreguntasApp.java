@@ -805,8 +805,6 @@ public final class BancoPreguntasApp {
             result = new com.fasterxml.jackson.databind.ObjectMapper().createObjectNode().put("authorId", authorId);
             JPanel fields = new JPanel(new GridLayout(0, 2, 10, 8));
             fields.setBorder(BorderFactory.createEmptyBorder(16, 18, 16, 18));
-            fields.add(label("Aviso"));
-            fields.add(label("La API actual no persiste bibliografía ni dificultad."));
             fields.add(label("Contexto"));
             fields.add(new JScrollPane(context));
             fields.add(label("Pregunta directa"));
@@ -848,13 +846,6 @@ public final class BancoPreguntasApp {
                         JOptionPane.showMessageDialog(this, "Completa las cuatro opciones.");
                         return;
                     }
-                }
-                int confirmation = JOptionPane.showConfirmDialog(this,
-                        "El backend de referencia no guarda bibliografía ni nivel de dificultad. "
-                                + "Estos dos datos no estarán disponibles al volver a abrir la pregunta. ¿Continuar?",
-                        "Campos no persistidos por el backend", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-                if (confirmation != JOptionPane.YES_OPTION) {
-                    return;
                 }
                 ArrayNode optionList = result.putArray("options");
                 for (int index = 0; index < options.length; index++) {
